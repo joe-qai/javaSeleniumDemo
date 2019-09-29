@@ -19,7 +19,6 @@ import javax.crypto.spec.SecretKeySpec;
 import org.apache.commons.codec.binary.Hex;
 
 
-//�ַ����������
 public final class Sign_category
 {
   private static final Charset CHARSET = Charset.forName("UTF-8");
@@ -27,6 +26,13 @@ public final class Sign_category
   private static final String MAC_NAME = "HmacSHA1";
   private static final String ENCODING = "UTF-8";
   
+  /**
+   * 封装加密方法
+   * @param meta
+   * @param merKey
+   * @return
+   * @throws Exception
+   */
   public static String sign(StringBuilder meta, String merKey)
     throws Exception
   {
@@ -258,7 +264,6 @@ public final class Sign_category
   
   public static void main(String[] args){
 	  
-	//�ַ����������
 	  Sign_category sign=new Sign_category();
 	  
 	  String str="creater=system&clientIp=127.0.0.1&appVersion=2.0.0&answer=4&answerType=1&createTime=Sat Mar 31 11:34:17 CST 2018&id=66789&level=4&score=0&source=wap&updateTime=Sat Mar 31 11:34:17 CST 2018&updater=system&userId=23e6f93b-f800-4b62-97e5-0006bae1722d";

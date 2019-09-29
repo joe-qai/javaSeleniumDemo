@@ -5,8 +5,12 @@ import java.security.MessageDigest;
 public class MD5Encoder {
 	
 	
-	// ���򣬼����ַ�����Ҫ����
-	
+/**
+ * 	
+ * @param s
+ * @param charset
+ * @return
+ */
 	 public static String MD5Encoder(String s, String charset)
 	  {
 	    try

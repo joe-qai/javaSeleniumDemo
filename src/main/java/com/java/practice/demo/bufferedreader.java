@@ -2,6 +2,11 @@ package com.java.practice.demo;
 
 import java.io.*;  
   
+/**
+ * 文件流，字节流读
+ * @author qguan
+ *
+ */
 public class bufferedreader {  
     
   public static void main(String args[]) {  

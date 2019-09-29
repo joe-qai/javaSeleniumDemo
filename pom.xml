@@ -5,10 +5,10 @@
 	<modelVersion>4.0.0</modelVersion>
 
 	<groupId>com.selenium.java</groupId>
-	<artifactId>webdriver2testng</artifactId>
+	<artifactId>javaSeleniumDemo</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 
-	<name>webdriver2testng</name>
+	<name>javaSeleniumDemo</name>
 	<!-- FIXME change it to the project's website -->
 	<url>http://www.example.com</url>
 
