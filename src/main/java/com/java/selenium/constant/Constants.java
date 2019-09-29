@@ -8,6 +8,7 @@ package com.java.selenium.constant;
  */
 public class Constants {
 	
+	
 	public static String yahooUrl="https://www.yahoo.com";
 	public static String baiduUrl="https://www.baidu.com";
 	public static String letskodeitUrl="https://letskodeit.teachable.com/p/practice";

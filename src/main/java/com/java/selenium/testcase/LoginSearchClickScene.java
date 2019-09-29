@@ -1,16 +1,13 @@
 package com.java.selenium.testcase;
 
-import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
 
 import com.java.selenium.constant.Constants;
 import com.java.selenium.encmethod.EncGeneralMethod;
@@ -26,7 +23,7 @@ public class LoginSearchClickScene {
 	WebDriver driver;
 	EncGeneralMethod enc;
 
-	@Before
+	@BeforeTest
 	public void setUp() throws Exception {
 		System.setProperty("webdriver.chrome.driver",
 				"drivers/chromedriver.exe");
@@ -40,7 +37,7 @@ public class LoginSearchClickScene {
 
 	}
 
-	@After
+	@AfterTest
 	public void tearDown() throws Exception {
 		Thread.sleep(2000);
 		driver.close();

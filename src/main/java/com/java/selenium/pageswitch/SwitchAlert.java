@@ -2,13 +2,13 @@ package com.java.selenium.pageswitch;
 
 import java.util.concurrent.TimeUnit;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
 import org.openqa.selenium.Alert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
 
 import com.java.selenium.constant.Constants;
 
@@ -25,7 +25,7 @@ public class SwitchAlert {
 	private WebDriver driver;
 	private String baseUrl;
 
-	@Before
+	@BeforeTest
 	public void setUp() throws Exception {
 
 		System.setProperty("webdriver.chrome.driver",
@@ -57,7 +57,7 @@ public class SwitchAlert {
 		// alert.dismiss();
 	}
 
-	@After
+	@AfterTest
 	public void tearDown() throws Exception {
 		Thread.sleep(2000);
 		driver.quit();

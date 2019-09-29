@@ -2,16 +2,15 @@ package com.java.selenium.actions;
 
 import java.util.concurrent.TimeUnit;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.interactions.Actions;
+import org.testng.annotations.AfterClass;
+import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Test;
 
 import com.java.selenium.constant.Constants;
 
@@ -40,7 +39,6 @@ public class KeysPress {
 		driver.manage().timeouts().implicitlyWait(2, TimeUnit.SECONDS);
 	}
 
-	@Ignore
 	@Test
 	public void test() {
 		driver.get(Constants.yahooUrl);
@@ -61,7 +59,6 @@ public class KeysPress {
 		}
 	}
 
-	@Ignore
 	@Test
 	public void test1() {
 		driver.get(Constants.yahooUrl);
@@ -83,9 +80,10 @@ public class KeysPress {
 	public void test2() throws Exception {
 		driver.get("http://news.baidu.com/");
 		Thread.sleep(2000);
-		// actions类实现按键操作，不通过定位元素  操作按键，前天页面支持操作
+		// actions类实现按键操作，不通过定位元素 操作按键，前天页面支持操作
 		Actions action = new Actions(driver);
-		action.keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL).perform();
+		action.keyDown(Keys.CONTROL).sendKeys("a").keyUp(Keys.CONTROL)
+				.perform();
 
 	}
 

@@ -1,19 +1,14 @@
 package com.java.selenium.testcase;
 
-import java.util.List;
 import java.util.concurrent.TimeUnit;
-
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.AfterTest;
+import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Test;
 
 import com.java.selenium.constant.Constants;
 import com.java.selenium.encmethod.EncGeneralMethod;
-import com.java.selenium.encmethod.EncapsulationGeneralMethod;
 
 /*
  *
@@ -29,7 +24,7 @@ public class TestCaseDemo {
 	// EncapsulationGeneralMethod enc;
 	EncGeneralMethod enc;
 
-	@Before
+	@BeforeTest
 	public void init() throws Exception {
 		// 设置启动浏览器驱动参数， 没有为什么，设置系统变量在实例初始化之前
 		System.setProperty("webdriver.chrome.driver",
@@ -79,7 +74,7 @@ public class TestCaseDemo {
 		// }
 	}
 
-	@After
+	@AfterTest
 	public void end() throws Exception {
 		Thread.sleep(2000);
 		driver.close();

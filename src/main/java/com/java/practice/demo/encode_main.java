@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.StringTokenizer;
 
 // 加密。字符串无需排序后加密
+@SuppressWarnings("unused")
 public class encode_main {
 
 	private static final Charset CHARSET = Charset.forName("UTF-8");
@@ -23,6 +24,7 @@ public class encode_main {
 	 * @return
 	 * @throws Exception
 	 */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static String sort_str(String meta, String mel) throws Exception {
 		if ((meta == null) || (meta.length() == 0)) {
 			return null;
@@ -82,6 +84,7 @@ public class encode_main {
 	 * @return
 	 * @throws Exception
 	 */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static String encode(String meta, String merKey, String encode_type)
 			throws Exception {
 		if ((meta == null) || (meta.length() == 0) || (isEmpty(merKey))) {
@@ -133,8 +136,6 @@ public class encode_main {
 		}
 		if (encode_type.compareToIgnoreCase("MD5") == 0) {
 			rs.append("&key=");
-			// System.out.println("\n\n�������Ӵ�" + rs.substring(1) + merKey +
-			// "  ::END");
 			return Sign_category.md5Sign(rs.substring(1), merKey);
 		}
 		if (encode_type.compareToIgnoreCase("SHA1ToHex") == 0) {
@@ -193,7 +194,7 @@ public class encode_main {
 		String newstr = new String(
 				"accountType=1&buyerMobile=13266515119&bankCode=abc&buyerName=����&buyerPayAccount=6228481200290317812&buyerUin=b476a382-9201-4e40-9ef5-8245f7a511b3&failUrl=https://w.qguanzi.com/borrower/user/bank_fail.html?type=1&fourElementFlag=true&idType=0&identityCard=450803198510155831&inputCharset=UTF-8&partnerId=30004&roleType=2&signType=md5&successUrl=https://w.qguanzi.com/borrower/user/bank_suc.html?type=1");
 		System.out.println(encode(newstr, "495256cf3723b9087bca1f83018814a7",
-				"sha1"));
+				"MD5"));
 		System.exit(0);
 	}
 }
