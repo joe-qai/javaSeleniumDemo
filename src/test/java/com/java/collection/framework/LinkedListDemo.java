@@ -54,7 +54,7 @@ public class LinkedListDemo {
 		List<Integer> llist = new LinkedList<Integer>();
 		List<Integer> alist = new ArrayList<Integer>();
 		// 另一个add增加元素的方法，给指定索引位置增加元素
-		llist.add(1, 123);
+		alist.add(1, 123);
 
 	}
 
