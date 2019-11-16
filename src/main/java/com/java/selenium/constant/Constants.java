@@ -14,6 +14,6 @@ public class Constants {
 	public static String letskodeitUrl="https://letskodeit.teachable.com/p/practice";
 	public static String expUrl="https://www.expedia-cn.com/";
 	public static String jqueryuibaseurl="https://jqueryui.com/";
-	public static String username="xup2012";
-	public static String passwd="xuping2012";
+	public static String username="22";
+	public static String passwd="21";
 }
