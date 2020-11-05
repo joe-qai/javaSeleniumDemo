@@ -21,7 +21,7 @@ public class GetRequest {
 	public void getApiInfo() {
 
 		String res = restclient
-				.sendGet3("http://47.112.100.85:9500/hcp/v2/api-docs");
+				.sendGet3("http://192.168.2.58:9100/v2/api-docs");
 		Map maps = (Map) JSON.parse(res);
 		addFile = new AppendFile();
 		logger.info("这个是用JSON类来解析JSON字符串!!!");

@@ -1,7 +1,5 @@
 package com.java.algorithms;
 
-import java.util.ArrayList;
-
 /*
  *
  * @ClassName:DubbleDemo.java
@@ -13,17 +11,17 @@ public class DubbleDemo {
 
 	public static void main(String[] aaa) {
 
-		int[] arr ={23,18,31,41,11,26,5};
+		int[] arr = { 23, 18, 31, 41, 11, 26, 5 };
 		System.out.print("原数组的数据:");
 		printArray(arr);
 
-//		int[] arr1 = bubbleSort(arr, true);
-//		System.out.print("冒泡排序后数组输出:");
-//		printArray(arr1);
+		// int[] arr1 = bubbleSort(arr, true);
+		// System.out.print("冒泡排序后数组输出:");
+		// printArray(arr1);
 
-		 int[] arr2 = selectSort(arr, true);
-		 System.out.print("选择排序后数组输出:");
-		 printArray(arr2);
+		int[] arr2 = selectSort(arr, true);
+		System.out.print("选择排序后数组输出:");
+		printArray(arr2);
 
 		// 对数组进行遍历，把每个元素给输出来
 		// for(int i :arr){

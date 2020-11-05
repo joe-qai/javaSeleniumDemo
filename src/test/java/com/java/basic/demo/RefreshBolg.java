@@ -1,9 +1,8 @@
 package com.java.basic.demo;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.Keys;
+import java.util.concurrent.TimeUnit;
+
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 
 /*
@@ -21,8 +20,10 @@ public class RefreshBolg {
 				"./drivers/chromedriver.exe");
 
 		WebDriver driver = new ChromeDriver();
-
 		driver.get(url);
+		driver.manage().window().maximize();
+		driver.manage().timeouts().implicitlyWait(30, TimeUnit.SECONDS);
+
 		int i = 1;
 		while (i < 3) {
 

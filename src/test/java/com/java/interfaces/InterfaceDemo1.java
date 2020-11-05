@@ -26,7 +26,7 @@ public interface InterfaceDemo1 {
 	public abstract void show1(String str);
 
 	// 所以下面这些都是抽象方法
-	public void show2();;
+	public void show2();
 
 	void show3();
 }

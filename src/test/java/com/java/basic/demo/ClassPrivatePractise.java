@@ -10,20 +10,23 @@ import java.util.Scanner;
  * 
  */
 public class ClassPrivatePractise {
-	// public static void main(String[] args) {
-	// Scanner scan = new Scanner(System.in);
-	// System.out.println("请输入字符串：");
-	// String original = scan.nextLine();
-	// while (original.isEmpty() || original == null) {
-	// System.out.println("请输入有效的字符串，输入的字符串不能为空");
-	// original = scan.nextLine();
-	// }
-	// scan.close();
-	// Demo7 output = new Demo7();
-	// String reverseCharacters = output.reverseCharacters(original);
-	// System.out.println(reverseCharacters);
-	//
-	// }
+	public static void main(String[] args) {
+		Scanner scan = new Scanner(System.in);
+		System.out.println("请输入字符串：");
+		String original = scan.nextLine();
+		while (original.isEmpty() || original == null) {
+			System.out.println("请输入有效的字符串，输入的字符串不能为空");
+			original = scan.nextLine();
+		}
+		scan.close();
+
+		String reverseCharacters = ClassPrivatePractise
+				.reverseCharacters(original);
+		
+		System.out.println(reverseCharacters);
+
+	}
+
 	/*
 	 * 权限修饰符：private、protected、public、default private、default修饰的类只能在相同的包目录下被使用，
 	 * 声明为 private 的方法、变量和构造方法只能被所属类访问，并且类和接口不能声明为 private。
@@ -67,7 +70,7 @@ public class ClassPrivatePractise {
 	}
 
 	// 私有方法,不能被子类调用,只能在本类被调用
-	private String reverseCharacters(String originalString) {
+	private static String reverseCharacters(String originalString) {
 		String reverse = "";
 		for (int i = originalString.length() - 1; i >= 0; i--) {
 			reverse = reverse + originalString.charAt(i);

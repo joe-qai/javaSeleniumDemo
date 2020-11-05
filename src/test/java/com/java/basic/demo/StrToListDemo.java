@@ -11,8 +11,7 @@ import java.util.List;
  * 
  */
 public class StrToListDemo {
-	
-	
+
 	public StrToListDemo(String str) {
 		String[] str1 = str.split("\\/");
 		List<String> str2 = new ArrayList<String>();
@@ -27,7 +26,7 @@ public class StrToListDemo {
 		System.out.println(str2);
 	}
 
-	public void StrToListDemo() {
+	public StrToListDemo() {
 		String str = "/usr/bin/env";
 		String[] data = str.split("\\/");
 		List<String> list = new ArrayList<String>();
@@ -46,11 +45,10 @@ public class StrToListDemo {
 		System.out.println("除去空值的List为：" + list);
 
 	}
-	
 
 	public static void main(String[] args) {
 		// TODO Auto-generated method stub
-
+		new StrToListDemo("我来了!!!");
+		new StrToListDemo();
 	}
-
 }
