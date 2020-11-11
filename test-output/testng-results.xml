@@ -1,17 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results skipped="0" failed="0" total="1" passed="1">
+<testng-results skipped="0" failed="0" total="2" passed="2">
   <reporter-output>
   </reporter-output>
-  <suite name="Default suite" duration-ms="1231" started-at="2019-09-30T02:48:21Z" finished-at="2019-09-30T02:48:23Z">
+  <suite name="Default suite" duration-ms="22" started-at="2020-11-11T07:56:46Z" finished-at="2020-11-11T07:56:46Z">
     <groups>
     </groups>
-    <test name="Default test" duration-ms="1231" started-at="2019-09-30T02:48:21Z" finished-at="2019-09-30T02:48:23Z">
-      <class name="com.java.jsonParase.GetRequest">
-        <test-method status="PASS" signature="getApiParams()[pri:0, instance:com.java.jsonParase.GetRequest@64bfbc86]" name="getApiParams" duration-ms="1218" started-at="2019-09-30T10:48:21Z" finished-at="2019-09-30T10:48:23Z">
+    <test name="Default test" duration-ms="22" started-at="2020-11-11T07:56:46Z" finished-at="2020-11-11T07:56:46Z">
+      <class name="com.java.junit.JunitDemo">
+        <test-method status="PASS" signature="tear_before()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="tear_before" is-config="true" duration-ms="6" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- getApiParams -->
-      </class> <!-- com.java.jsonParase.GetRequest -->
+        </test-method> <!-- tear_before -->
+        <test-method status="PASS" signature="setUpBeforeClass()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="setUpBeforeClass" is-config="true" duration-ms="0" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUpBeforeClass -->
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="setUp" is-config="true" duration-ms="0" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method status="PASS" signature="test1()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="test1" duration-ms="3" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- test1 -->
+        <test-method status="PASS" signature="setUp()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="setUp" is-config="true" duration-ms="0" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setUp -->
+        <test-method status="PASS" signature="test2()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="test2" duration-ms="1" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- test2 -->
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="tearDown" is-config="true" duration-ms="0" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method status="PASS" signature="tearDown()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="tearDown" is-config="true" duration-ms="0" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method status="PASS" signature="tearDownAfterClass()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="tearDownAfterClass" is-config="true" duration-ms="0" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDownAfterClass -->
+        <test-method status="PASS" signature="set_after()[pri:0, instance:com.java.junit.JunitDemo@2b98378d]" name="set_after" is-config="true" duration-ms="0" started-at="2020-11-11T15:56:46Z" finished-at="2020-11-11T15:56:46Z">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- set_after -->
+      </class> <!-- com.java.junit.JunitDemo -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

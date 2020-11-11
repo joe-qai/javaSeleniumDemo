@@ -69,7 +69,7 @@ public class GetRequest {
 
 		// 请求接口文档地址，获取接口返回报文，详情包括：host+path+uri+method+params
 		String res = restclient
-				.sendGet3("http://47.112.100.85:9500/hcp/v2/api-docs");
+				.sendGet3("http://192.168.2.58:9100/v2/api-docs");
 		// Map集合接收并强制转换字符串对象为Map
 		Map maps = (Map) JSON.parse(res);
 		// Map创建一个hash对象，准备使用put方法接收key：value的值
