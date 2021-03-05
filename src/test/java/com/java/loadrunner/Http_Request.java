@@ -112,12 +112,12 @@ public class Http_Request {
 	 * @return returnCount
 	 * @throws Exception
 	 */
-	public int doPost(String url, Map parameterMap) throws Exception {
+	public int doPost(String url, Map<?, ?> parameterMap) throws Exception {
 		int returnCount = -1;
 		/* Translate parameter map to parameter date string */
 		StringBuffer parameterBuffer = new StringBuffer();
 		if (parameterMap != null) {
-			Iterator iterator = parameterMap.keySet().iterator();
+			Iterator<?> iterator = parameterMap.keySet().iterator();
 			String key = null;
 			String value = null;
 			while (iterator.hasNext()) {
@@ -237,6 +237,7 @@ public class Http_Request {
 	 * 
 	 * @param request
 	 */
+	@SuppressWarnings("unused")
 	private void renderRequest(URLConnection connection) {
 
 		if (connectTimeout != null) {

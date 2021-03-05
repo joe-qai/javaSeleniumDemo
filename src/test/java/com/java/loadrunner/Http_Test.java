@@ -23,7 +23,8 @@ public class Http_Test {
 				System.out
 						.println(new Http_Request()
 								.doGet("https://www.szwego.com/service/album/get_album_themes_list.jsp?act=owner&shop_id=A201812080953300270014587&search_value=&search_img=&start_date=&end_date=&page_index=1&token=M0FERThDOTYwRTJGQjdFNEYzQUYxN0JERDNCMDBCNjQ1ODM1QUJGMzJENTczREZCRDY1QTU2ODQ4M0JEMDMwM0JCNDAwOERDREUzMTdGRDRBMzc1QzJEQjU5MDE0OERF"));
-
+				
+				
 				/* 新增商品 */
 				Map<String, String> dataMap = new HashMap<String, String>();
 
