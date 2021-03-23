@@ -6,11 +6,10 @@ import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
-import org.openqa.selenium.chrome.ChromeDriver;
 
 public class EncGeneralMethod {
 
-	private static WebDriver driver;
+	private WebDriver driver;
 
 	public EncGeneralMethod(WebDriver driver) {
 		// 构造方法，给外部类创建对象调用本类的方法。driver实例化

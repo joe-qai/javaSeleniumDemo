@@ -2,6 +2,7 @@ package com.java.practice.demo;
 
 
 import java.util.Iterator;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.slf4j.Logger;
@@ -23,7 +24,8 @@ public class EqualsJsonType
   private String equalsJsonType(JSONObject standardJson, JSONObject responseJson) throws Exception
   {
     String err_message = "";
-    Iterator it = standardJson.keys();
+    @SuppressWarnings("rawtypes")
+	Iterator it = standardJson.keys();
     while (it.hasNext())
     {
       String key = (String)it.next();

@@ -42,6 +42,7 @@ public class Screenshots {
 	public void test() {
 		js.executeScript("window.location='https://www.baidu.com';");
 
+		@SuppressWarnings("unchecked")
 		List<WebElement> els = (List<WebElement>) js
 				.executeScript("return document.getElementsByName('tj_login');");
 

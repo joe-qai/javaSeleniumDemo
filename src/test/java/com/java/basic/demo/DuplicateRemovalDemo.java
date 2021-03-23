@@ -13,8 +13,10 @@ public class DuplicateRemovalDemo {
 
 	public static void main(String[] args) {
 
+		@SuppressWarnings("resource")
 		Scanner scan = new Scanner(System.in);
 
+		@SuppressWarnings("unused")
 		int k = scan.nextInt();
 		// 初始化数组，可以考虑scanner类从控制台输入
 		int[] a = { 1, 2, 3, 1, 3, 4, 5, 6, 7, 8, 1, 9, 10 };

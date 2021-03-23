@@ -2,6 +2,7 @@ package com.java.practice.demo;
 
 
 import java.util.Iterator;
+
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.slf4j.Logger;
@@ -20,7 +21,8 @@ public class EqualsJsonValue
   
   private String fatherName = "";
   
-  private String equalsJsonValue(JSONObject standardJson, JSONObject responseJson) throws Exception  {
+  @SuppressWarnings("rawtypes")
+private String equalsJsonValue(JSONObject standardJson, JSONObject responseJson) throws Exception  {
     String err_message = "";
     Iterator it = standardJson.keys();
     while (it.hasNext())

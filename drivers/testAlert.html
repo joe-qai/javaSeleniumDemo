@@ -1,0 +1,88 @@
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title></title>
+</head>
+<style>
+.btn-style {
+	background-color: #39949a;
+	color: white;
+	padding: 5px;
+	font-size: 14px;
+	border: none;
+	cursor: pointer;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+}
+
+.inputs {
+	background: #f5f5f5;
+	font-size: 14px;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+	border: none;
+	padding: 13px 10px;
+	/* width: 270px; */
+	margin-bottom: 25px;
+	box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.1);
+	clear: both;
+}
+</style>
+<body>
+
+	<div align="center">
+		<fieldset>
+			<legend>Switch To Alert 示例</legend>
+			<input id="name" name="enter-name" class="inputs" placeholder="请输入任意值" type="text"> 
+			<input id="confirmbtn" class="btn-style" value="Confirm" onclick="showConfirm()" type="submit"> 
+			<input id="promptbtn" class="btn-style" value="prompt" onclick="showPro()" type="submit"> 
+			<input id="alertbtn" class="btn-style" value="Alert" onclick="showAlert()" type="submit">
+		</fieldset>
+	</div>
+
+
+
+</body>
+
+<script>
+        function showConfirm(){            
+            var value = document.getElementById("name").value;
+            if (value==""){
+            	var flag=confirm("你确定什么都不输入？");
+            	if (flag==true){
+            		alert("我知道你点击了【确定】，我表示很「伤心」!!!")
+            	}else{
+            		alert("我知道你点击了【取消】，我表示很「高兴」!!!")
+            	}
+            }else{
+            	confirm("Hello " + value+ ", 欢迎来到html弹窗试验田!!!");	
+            }
+        }
+
+        function showPro(){
+            con = prompt("请输入1或者2，给你意想不到的惊喜!!!");
+            if(con==1){
+                alert("输入"+con+"，你是大笨蛋啊!!!");
+            }else if(con==2){
+                alert("输入"+con+"，你还是大笨蛋啊，惊不惊喜意不意外!!!");
+            }else{
+                alert("不能输入其他意料不到的值!!!");
+            }
+        }
+        
+        function showAlert(){
+            <!-- 这句话我只是想获取属性id为name的值 -->
+           var val = document.getElementById("name").value;
+           
+           if (val==""){
+        	   alert("输入值为空"+val);
+           }else{
+        	   alert("输入值:"+val+"!!!");
+           }
+           <!-- 如果这里赋值了，在执行上面的代码之后会自动给id为name的输入框赋值 -->
+            document.getElementById("name").value = "";
+        }
+    </script>
+</html>
