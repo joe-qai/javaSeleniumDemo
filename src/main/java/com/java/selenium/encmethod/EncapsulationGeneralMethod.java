@@ -36,18 +36,42 @@ public class EncapsulationGeneralMethod {
 	// public WebElement getElement(WebDriver driver,String locator, String
 	// type) {
 
-	public WebElement getElement(String locator, String type) {
-		List<WebElement> elementsList = getElementList(locator, type);
-		int size = elementsList.size();
-		if (size == 1) {
-			System.out.println(type + "方法成功找到一个元素:" + locator);
-			return elementsList.get(0);
-		} else if (size > 1) {
-			System.out.println("元素定位匹配多个!");
-			return null;
+	/**
+	 * 配合封装查找元素集合的方法，来判断是或否，决定是否可操作
+	 * 
+	 * @param locator
+	 * @param type
+	 * @return
+	 */
+	public boolean verifyElementIsPresent(String locator, String type) {
+		type = type.toLowerCase();
+		List<WebElement> els = getElementList(locator, type);
+		if (!els.isEmpty()) {
+			System.out.println("页面元素存在");
+			return true;
 		} else {
-			return null;
+			System.out.println("页面元素不存在");
+			return false;
 		}
+
+	}
+
+	/**
+	 * 不想再冗长的封装一个向查找单个元素的方法，可以拿线程查找元素集合的方法返回一个元素即可
+	 * 
+	 * @param locator
+	 * @param type
+	 * @return
+	 */
+	public WebElement getElement(String locator, String type) {
+
+		List<WebElement> elements = getElementList(locator, type);
+
+		if (!elements.isEmpty()) {
+			System.out.println(type + "方法成功找到一个元素:" + locator);
+			return elements.get(0);
+		}
+		return null;
 	}
 
 	public List<WebElement> getElementList(String locator, String type) {

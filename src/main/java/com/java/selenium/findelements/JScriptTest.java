@@ -32,7 +32,7 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-public class JavaScriptExecutor {
+public class JScriptTest {
 
 	static WebDriver driver;
 	static JavascriptExecutor js;
@@ -50,7 +50,7 @@ public class JavaScriptExecutor {
 
 	}
 
-	@Test
+	@Test(enabled = false)
 	public void test() throws Exception {
 		js.executeScript("window.location='http://www.migang.com';");
 		WebElement textBox = (WebElement) js
@@ -75,20 +75,32 @@ public class JavaScriptExecutor {
 		element.click();
 	}
 
-	@Test
-	public void test2() throws Exception {
+	@Test(enabled = false, description = "通过js执行滚动至可见元素的位置")
+	void test_jsScrollIntoView() throws InterruptedException {
+		driver.get("https://www.ctrip.com/");
+		WebElement element = driver.findElement(By
+				.xpath("//span[@idx='domestic']"));
+		js.executeScript("arguments[0].scrollIntoView(true);", element);
+		Thread.sleep(3000);
+
+	}
+
+	@Test(enabled = true, description = "通过js，直接操作输入框")
+	public void test_jsSendKeys() throws Exception {
 
 		js.executeScript("window.location='https://www.baidu.com';");
 
-		// ((JavascriptExecutor)
-		// driver).executeScript("window.location='https://www.baidu.com';");
-
+		// document.getElement只有一个找id是单个元素，其他都是list集合，复数document.getElements
+//		WebElement el1 = (WebElement) js.executeScript("return document.getElementById('kw');");
+		@SuppressWarnings("unchecked")
 		List<WebElement> el1 = (List<WebElement>) js
 				.executeScript("return document.getElementsByName('wd');");
-		// el1.get(0).sendKeys("selenium");
+		// el1.sendKeys("selenium");
+
 		// js设置文本框的值
 		js.executeScript("arguments[0].value='selenium'", el1.get(0));
 
+		// 如果通过js，findElementByClassName找到N多元素，可以通过遍历操作
 		// for(WebElement e:el1){
 		// e.sendKeys("selenium");
 		// }
@@ -100,7 +112,6 @@ public class JavaScriptExecutor {
 		// js里面也是可以实现click操作：
 		js.executeScript("arguments[0].click();", el2);
 	}
-
 	@AfterClass
 	public static void afer() throws Exception {
 

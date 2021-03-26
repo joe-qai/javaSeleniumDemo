@@ -6,11 +6,10 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
-
-import com.java.selenium.constant.Constants;
 
 /*
  * 隐藏元素的操作方法
@@ -22,7 +21,6 @@ import com.java.selenium.constant.Constants;
 public class ElementDisplayed {
 
 	static WebDriver driver;
-	static Constants cont;
 
 	@BeforeClass
 	public static void init() throws Exception {
@@ -30,35 +28,44 @@ public class ElementDisplayed {
 		System.setProperty("webdriver.chrome.driver",
 				"drivers/chromedriver.exe");
 		driver = new ChromeDriver();
-		cont = new Constants();
 		driver.manage().window().maximize();
-		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
-		driver.get(cont.letskodeitUrl);
+		driver.manage().timeouts().implicitlyWait(5, TimeUnit.SECONDS);
+		driver.get(System.getProperty("user.dir")
+				+ "/drivers/PracticePage.html");
 	}
 
 	@Test
-	public void test(){
-		
-		driver.findElement(By.id("hide-textbox")).click();
-		System.out.println("点击隐藏按钮，元素被隐藏");
-		WebElement el1=driver.findElement(By.id("displayed-text"));
-		boolean isDisplay1=el1.isDisplayed();
-		System.out.println("判断输入框是否显示："+isDisplay1);
+	public void test_display() throws InterruptedException {
 
-		driver.findElement(By.id("show-textbox")).click();
-		System.out.println("点击隐藏按钮，元素被显示");
-		WebElement el2=driver.findElement(By.id("displayed-text"));
-		boolean isDisplay2=el2.isDisplayed();
-		System.out.println("判断输入框是否显示："+isDisplay2);
+		WebElement el = driver.findElement(By.id("displayed-text"));
 		
+		System.out.println("判断输入框是否显示：" + el.isDisplayed());
+		if (el.isDisplayed()) {
+			el.sendKeys("displayed");
+			System.out.println("点击隐藏按钮，元素被隐藏");
+			driver.findElement(By.id("hide-textbox")).click();
+		}
+		Thread.sleep(3000);
+		
+		WebElement ele = driver.findElement(By.id("displayed-text"));
+		// 因为知道上面的操作是默认显示，并且输入值，if判断为true表示显示，然后输入文本内容并点击隐藏
+		if (!ele.isDisplayed()) {
+			// 如果是隐藏的，下面操作显示并输入内容
+			driver.findElement(By.id("show-textbox")).click();
+			System.out.println("点击显示按钮，元素被显示");
+			ele.sendKeys("+再次打开");
+		}
+		Thread.sleep(3000);
+		// 然后再次隐藏
+		driver.findElement(By.id("hide-textbox")).click();
+
 	}
-	
-	
+
 	@AfterClass
 	public static void end() throws Exception {
 
 		Thread.sleep(2000);
-		// driver.close();
+		driver.quit();
 	}
 
 }

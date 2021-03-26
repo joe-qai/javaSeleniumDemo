@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 
 import org.apache.commons.io.FileUtils;
+import org.apache.log4j.LogManager;
+import org.apache.log4j.Logger;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.OutputType;
@@ -12,9 +14,14 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.annotations.AfterClass;
-import org.testng.annotations.BeforeClass;
+import org.testng.ITestResult;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+
+import com.relevantcodes.extentreports.ExtentReports;
+import com.relevantcodes.extentreports.ExtentTest;
+import com.relevantcodes.extentreports.LogStatus;
 
 /*
  *
@@ -27,12 +34,18 @@ public class Screenshots {
 
 	static WebDriver driver;
 	static JavascriptExecutor js;
+	static ExtentTest test;
+	static ExtentReports report;
 
-	@BeforeClass
+	@BeforeMethod
 	public static void before() {
+		
+		report = new ExtentReports(System.getProperty("user.dir") + "/reports/reports.html");
+		
 		System.setProperty("webdriver.chrome.driver",
 				"drivers/chromedriver.exe");
 		driver = new ChromeDriver();
+		test = report.startTest("Verify if login successfully");
 		js = (JavascriptExecutor) driver;
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(3, TimeUnit.SECONDS);
@@ -60,6 +73,12 @@ public class Screenshots {
 		System.out.println("点击登录");
 	}
 
+	/**
+	 * 获取随机字符串作为文件名的长度
+	 * 
+	 * @param length
+	 * @return
+	 */
 	public static String getRandomString(int length) {
 
 		StringBuilder sb = new StringBuilder();
@@ -74,16 +93,27 @@ public class Screenshots {
 
 	}
 
-	@AfterClass
-	public static void after() throws Exception {
-
+	/**
+	 * 
+	 * @throws Exception
+	 */
+	@AfterMethod
+	public static void after(ITestResult testResult) throws Exception {
 		Thread.sleep(2000);
-		String fileName = getRandomString(10) + ".png";
-		String directory = "D:\\";
-		File sourcefile = ((TakesScreenshot) driver)
-				.getScreenshotAs(OutputType.FILE);
-		FileUtils.copyFile(sourcefile, new File(directory + fileName));
-		driver.close();
+
+		if (testResult.getStatus() == ITestResult.FAILURE) {
+			System.out.println("执行失败才截图");
+			String fileName = getRandomString(10) + ".png";
+			String directory = System.getProperty("user.dir") + "/images/";
+			File sourcefile = ((TakesScreenshot) driver)
+					.getScreenshotAs(OutputType.FILE);
+			FileUtils.copyFile(sourcefile, new File(directory + fileName));
+			test.log(LogStatus.FAIL, "Verified Login failed", directory
+					+ fileName);
+		}
+		driver.quit();
+		report.endTest(test);
+		report.flush();
 
 	}
 

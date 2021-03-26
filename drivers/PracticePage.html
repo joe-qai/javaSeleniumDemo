@@ -278,12 +278,24 @@ inputs-moz-placeholder {
 			<fieldset>
 				<legend>Element Displayed 示例</legend>
 				<input id="hide-textbox" class="btn-style class2" value="隐藏"
-					onclick="hideElement()" type="submit"> <input
+					onclick="hideElement()" type="submit"> 
+				<input
 					id="show-textbox" class="btn-style class2" value="显示"
 					onclick="showElement()" type="submit"> <br> <br>
 				<input id="displayed-text" name="show-hide"
 					class="inputs displayed-class" placeholder="隐藏/显示 示例"
 					type="text">
+					
+					<script>
+var iid = document.getElementById("displayed-text");
+iid.onclick = function(){
+iid.value = "请稍等";
+var timer = setTimeout(function(){
+alert("2");
+iid.value = "点击";
+},2000)
+}
+</script>
 			</fieldset>
 		</div>
 	</div>

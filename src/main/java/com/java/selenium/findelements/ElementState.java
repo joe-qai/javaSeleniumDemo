@@ -42,7 +42,6 @@ public class ElementState {
 		
 		// 检查元素状态
 		System.out.println("检查输入框元素状态：" + el.isEnabled());
-		
 		el.sendKeys("selenium");
 
 	}

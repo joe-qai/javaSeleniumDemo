@@ -1,0 +1,34 @@
+<html>
+<title></title>
+<body>
+	<script>
+		function showAlert() {
+			document.getElementById("multiple-select-example").multiple=true;
+			var value = document.getElementById("multiple-select-example");
+			if (value.value == "orange") {
+				alert("选择了：橘子");
+			} else if (value.value == "apple") {
+				alert("选择了：苹果");
+			} else if (value.value == "banner") {
+				alert("选择了：香蕉");
+                
+			}else if (value.value == "peach") {
+				alert("选择了：桃子");
+                }else {
+				alert("请选择");
+			}
+		}
+	</script>
+
+	<div align="center">
+		<select id="multiple-select-example" multiple="" size="4"
+			name="multiple-select-example">
+			<option value="apple">苹果</option>
+			<option value="orange">桔子</option>
+			<option value="peach">桃子</option>
+			<option value="banner">香蕉</option>
+		</select> <input id="alertbtn" class="btn-style" value="Alert"
+			onclick="showAlert()" type="submit">
+	</div>
+</body>
+</html>

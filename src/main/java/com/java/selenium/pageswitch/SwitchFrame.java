@@ -37,15 +37,15 @@ public class SwitchFrame {
 
 	@Test
 	public void test() throws InterruptedException {
-//		用编号切换frame
+//		用索引切换frame
 		driver.switchTo().frame(0);
-//		用id切换frame
+//		用标签的id属性切换frame
 //		driver.switchTo().frame("id");
 //		用name切换frame
 //		driver.switchTo().frame("name");
 		WebElement datePicker = driver.findElement(By.id("datepicker"));
 		datePicker.click();
-		
+		// 回到默认页面
 		driver.switchTo().defaultContent();
 		driver.findElement(By.xpath("//input[@name='s']")).sendKeys("测试成功");
 	}
