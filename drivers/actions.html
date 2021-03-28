@@ -1,0 +1,65 @@
+<html>
+
+<body>
+	<style>
+.dropbtn {
+	background-color: #39949a; /* #4CAF50; */
+	color: white;
+	padding: 16px;
+	font-size: 16px;
+	border: none;
+	cursor: pointer;
+	-moz-border-radius: 3px;
+	-webkit-border-radius: 3px;
+	border-radius: 3px;
+}
+/* The container <div> - needed to position the mouse-hover content */
+.mouse-hover {
+	/* position: relative;
+    		display: inline-block; */
+	
+}
+/* mouse-hover Content (Hidden by Default) */
+.mouse-hover-content {
+	display: none;
+	position: absolute;
+	background-color: #f9f9f9;
+	min-width: 160px;
+	box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
+}
+/* Links inside the mouse-hover */
+.mouse-hover-content a {
+	color: black;
+	padding: 12px 16px;
+	text-decoration: none;
+	display: block;
+}
+/* Change color of mouse-hover links on hover */
+.mouse-hover-content a:hover {
+	background-color: #f1f1f1
+}
+/* Show the mouse-hover menu on hover */
+.mouse-hover:hover .mouse-hover-content {
+	display: block;
+}
+/* Change the background color of the mouse-hover button when the mouse-hover content is shown */
+.mouse-hover:hover .dropbtn {
+	background-color: #3e8e41;
+}
+</style>
+
+	<div class="left-align">
+		<fieldset style="margin-bottom: 60px">
+			<legend>鼠标悬停示例</legend>
+			<div class="mouse-hover">
+				<button id="mousehover" class="dropbtn">鼠标悬停</button>
+				<div class="mouse-hover-content">
+					<a href="#top">回到顶部</a> <a href="https://www.baidu.com">刷新页面</a>
+				</div>
+			</div>
+		</fieldset>
+	</div>
+
+
+</body>
+</html>

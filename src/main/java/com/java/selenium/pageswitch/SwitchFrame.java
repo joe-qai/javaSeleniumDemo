@@ -12,12 +12,13 @@ import org.testng.annotations.Test;
 
 import com.java.selenium.constant.Constants;
 
-/*
- *
- * @ClassName:SwitchFrame.java
- * @author   : Administrator
- * @date     : 2019年4月27日 下午6:37:50
+/**
  * 
+ * TODO:切换frame标签窗体
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file SwitchFrame.java
  */
 public class SwitchFrame {
 	private WebDriver driver;

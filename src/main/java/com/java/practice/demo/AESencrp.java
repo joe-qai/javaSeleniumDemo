@@ -8,6 +8,14 @@ import javax.crypto.spec.SecretKeySpec;
 import sun.misc.BASE64Decoder;
 import sun.misc.BASE64Encoder;
 
+/**
+ * 加密方法
+ * TODO:
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file AESencrp.java
+ */
 @SuppressWarnings("restriction")
 public class AESencrp {
 

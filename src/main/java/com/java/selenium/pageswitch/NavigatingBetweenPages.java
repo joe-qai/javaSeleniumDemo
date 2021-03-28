@@ -11,12 +11,13 @@ import org.testng.annotations.Test;
 
 import com.java.selenium.constant.Constants;
 
-/*
- *
- * @ClassName:NavigatingBetweenPages.java
- * @author   : Administrator
- * @date     : 2019年4月10日 上午11:28:38
+/**
  * 
+ * TODO:切换窗口
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file NavigatingBetweenPages.java
  */
 public class NavigatingBetweenPages {
 	// 全局使用对象

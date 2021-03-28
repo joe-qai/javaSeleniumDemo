@@ -2,6 +2,11 @@ package com.java.practice.demo;
 
 import java.io.*;
 
+
+/*
+ * 
+ *处理text文件 
+ */
 public class OpenTextLine {  
     public static void main(String[] args) throws IOException {  
         long timeStart = System.currentTimeMillis();  

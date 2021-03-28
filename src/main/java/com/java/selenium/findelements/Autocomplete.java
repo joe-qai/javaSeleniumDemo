@@ -15,12 +15,13 @@ import org.testng.annotations.Test;
 
 import com.java.selenium.constant.Constants;
 
-/*
- *
- * @ClassName:Autocomplete.java
- * @author   : Administrator
- * @date     : 2019年4月14日 上午10:10:25
+/**
  * 
+ * TODO:自动完成文本框输入
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file Autocomplete.java
  */
 public class Autocomplete {
 	static WebDriver driver;

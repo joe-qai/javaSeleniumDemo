@@ -19,7 +19,7 @@ import com.java.selenium.constant.Constants;
  * @date     : 2019年4月10日 下午3:25:47
  * 
  */
-public class ElementState {
+public class GetElementState {
 	WebDriver driver;
 	Constants cont;
 
@@ -39,9 +39,12 @@ public class ElementState {
 	public void test() throws Exception {
 
 		WebElement el = driver.findElement(By.id("kw"));
-		
+
 		// 检查元素状态
 		System.out.println("检查输入框元素状态：" + el.isEnabled());
+		//
+		el.isDisplayed();
+		el.isSelected();
 		el.sendKeys("selenium");
 
 	}

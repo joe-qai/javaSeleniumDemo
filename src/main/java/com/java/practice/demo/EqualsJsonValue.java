@@ -8,6 +8,15 @@ import org.json.JSONObject;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+
+/**
+ * 
+ * TODO: 解析json对象的方法
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file EqualsJsonValue.java
+ */
 public class EqualsJsonValue
 {
   private static String log1;

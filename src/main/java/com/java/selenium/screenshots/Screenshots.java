@@ -23,12 +23,13 @@ import com.relevantcodes.extentreports.ExtentReports;
 import com.relevantcodes.extentreports.ExtentTest;
 import com.relevantcodes.extentreports.LogStatus;
 
-/*
- *
- * @ClassName:Screenshots.java
- * @author   : Administrator
- * @date     : 2019年4月14日 下午3:39:59
+/**
  * 
+ * TODO:截图
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file Screenshots.java
  */
 public class Screenshots {
 

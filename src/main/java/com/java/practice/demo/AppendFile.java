@@ -3,6 +3,14 @@ package com.java.practice.demo;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ * 给jmeter写的追加文件的方法
+ * TODO:
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file AppendFile.java
+ */
 public class AppendFile {
 
 	/**

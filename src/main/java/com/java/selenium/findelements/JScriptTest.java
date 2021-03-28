@@ -28,6 +28,7 @@ import org.openqa.selenium.WebElement;
  * 
  */
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.interactions.Actions;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
@@ -85,13 +86,76 @@ public class JScriptTest {
 
 	}
 
-	@Test(enabled = true, description = "通过js，直接操作输入框")
+	@Test(enabled = false, description = "遇到标签readonly只读属性，需要移除才能操作")
+	void test_removeReadonly() {
+		js.executeScript("document.getElementById('xxxx').removeAttribute('class') ;");
+		WebElement element = driver.findElement(By.id("xxxx"));
+		element.clear();
+		element.sendKeys("yyyyyy");
+
+	}
+
+	@Test(enabled = false, description = "js执行输入文本")
+	void test_jsSendText() {
+		js.executeScript("document.getElementById('xxxx').value='xxxxxxxx' ;");
+
+	}
+
+	@Test(enabled = false, description = "js执行修改标签属性")
+	void test_jsFixedAttr() {
+		// <input type='submit'>
+		js.executeScript("document.getElementById('xxxx').type='text' ;");
+
+	}
+
+	@Test(enabled = false, description = "jquery注入")
+	void test_jsJQuery() {
+		// F12调试consle输入:var element=document.getElementById("xxx");
+		// var jquery=document.createElement('script');
+		// jquery.type='text/Javascript';
+		// jquery.src="https://code.jquery.com/jquery-2.2.4.min.js";
+		// element.appendChild(jquery);
+
+		js.executeScript("$('#')");
+
+	}
+
+	@Test(enabled = false, description = "鼠标悬停的两种操作方式尝试")
+	public void testMouseHoverActions() throws Exception {
+		driver.get(System.getProperty("user.dir") + "/drivers/actions.html");
+
+		// 随便滚动一下
+		// js.executeScript("window.scrollBy(0, 600)");
+		// Thread.sleep(2000);
+		// 按道理，鼠标悬停
+		driver.findElement(By.id("mousehover")).click();
+		Thread.sleep(1000);
+		// 直接点击
+		driver.findElement(
+				By.xpath("//div[@class='mouse-hover-content']/a[text()='刷新页面']"))
+				.click();
+
+		Thread.sleep(2000);
+		// 连续演示两种操作场景
+		driver.get(System.getProperty("user.dir") + "/drivers/actions.html");
+		// 这里的动作是指鼠标停在元素上，即要显示其他元素
+		WebElement mainElement = driver.findElement(By.id("mousehover"));
+		Actions action = new Actions(driver);
+		action.moveToElement(mainElement).perform();
+		Thread.sleep(1000);
+		WebElement subElement = driver.findElement(By
+				.xpath("//div[@class='mouse-hover-content']/a[text()='刷新页面']"));
+		action.moveToElement(subElement).click().perform();
+	}
+
+	@Test(enabled = false, description = "通过js，直接操作输入框")
 	public void test_jsSendKeys() throws Exception {
 
 		js.executeScript("window.location='https://www.baidu.com';");
 
 		// document.getElement只有一个找id是单个元素，其他都是list集合，复数document.getElements
-//		WebElement el1 = (WebElement) js.executeScript("return document.getElementById('kw');");
+		// WebElement el1 = (WebElement)
+		// js.executeScript("return document.getElementById('kw');");
 		@SuppressWarnings("unchecked")
 		List<WebElement> el1 = (List<WebElement>) js
 				.executeScript("return document.getElementsByName('wd');");
@@ -112,6 +176,7 @@ public class JScriptTest {
 		// js里面也是可以实现click操作：
 		js.executeScript("arguments[0].click();", el2);
 	}
+
 	@AfterClass
 	public static void afer() throws Exception {
 

@@ -13,12 +13,13 @@ import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
 import org.testng.annotations.Test;
 
-/*
- *
- * @ClassName:SwitchFrame.java
- * @author   : Administrator
- * @date     : 2019年4月14日 下午5:08:54
+/**
  * 
+ * TODO:切换窗口
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file SwitchWindow.java
  */
 public class SwitchWindow {
 	WebDriver driver;

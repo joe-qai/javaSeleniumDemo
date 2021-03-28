@@ -4,6 +4,16 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.LineNumberReader;
+
+
+/**
+ * 
+ * TODO:测试读取text
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file ReadSelectedLine.java
+ */
 public class ReadSelectedLine{
 	
     /**

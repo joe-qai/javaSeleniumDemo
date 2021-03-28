@@ -6,6 +6,15 @@ import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
+
+/***
+ * 
+ * TODO:测试读取要读取的行
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file readwantedText.java
+ */
 public class readwantedText{
 
 

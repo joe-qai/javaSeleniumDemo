@@ -10,6 +10,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.StringTokenizer;
 
+/**
+ * 加密算法
+ * TODO:
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file encode_main.java
+ */
 // 加密。字符串无需排序后加密
 @SuppressWarnings("unused")
 public class encode_main {

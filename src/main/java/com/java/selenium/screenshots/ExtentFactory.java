@@ -9,6 +9,14 @@ import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
 import com.aventstack.extentreports.reporter.configuration.ChartLocation;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 
+/**
+ * 
+ * TODO:报告模版
+ *
+ * @author Joe-Tester
+ * @time 2021年3月28日
+ * @file ExtentFactory.java
+ */
 public class ExtentFactory {
 	public static ExtentReports getInstance() {
 
