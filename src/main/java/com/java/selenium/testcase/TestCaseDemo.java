@@ -6,10 +6,12 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import com.java.selenium.constant.Constants;
 import com.java.selenium.encmethod.EncGeneralMethod;
+import com.selenium.myextenreports.TestNGReporterListener;
 
 /*
  *
@@ -18,6 +20,7 @@ import com.java.selenium.encmethod.EncGeneralMethod;
  * @date     : 2019年4月10日 下午6:38:16
  * 
  */
+@Listeners(TestNGReporterListener.class)
 public class TestCaseDemo {
 
 	WebDriver driver;
