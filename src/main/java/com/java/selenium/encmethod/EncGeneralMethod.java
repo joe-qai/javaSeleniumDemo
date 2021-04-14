@@ -27,7 +27,6 @@ public class EncGeneralMethod {
 		type = type.toLowerCase();
 		// 使用集合框架，list接收多个元素，最后进行封装
 		List<WebElement> element = new ArrayList<WebElement>();
-		
 		if (type.equals("id")) {
 			System.out.println("方法："+type+",页面元素："+locator);
 			return  this.driver.findElements(By.id(locator));

@@ -30,13 +30,14 @@ import com.aventstack.extentreports.reporter.configuration.Theme;
 /**
  * 
  * TODO:直接引用的，拿来即用
+ * 
  * @file TestNGReporterListener.java
  */
 public class TestNGReporterListener implements IReporter {
 
 	// 这里自己需要指定报告生成路径
 	private static final String OUTPUT_DIR = "test-output/";
-	private static final String FILE_NAME = "DefindTestNGReporter_index.html";
+	private static final String FILE_NAME = "TestNGReporter_index.html";
 	private ExtentReports extent;
 
 	/**
@@ -231,7 +232,7 @@ public class TestNGReporterListener implements IReporter {
 		}
 		ExtentHtmlReporter htmlReporter = new ExtentHtmlReporter(OUTPUT_DIR
 				+ FILE_NAME);
-		// 解决dns问题
+		// 解决dns问题，配置生成报告样式
 		htmlReporter.config().setResourceCDN(ResourceCDN.EXTENTREPORTS);
 		htmlReporter.config().setDocumentTitle("自动化接口测试报告");
 		htmlReporter.config().setReportName("自动化接口测试报告");
