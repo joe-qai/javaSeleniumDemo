@@ -65,7 +65,7 @@ public class ForloopDemo {
 
 		System.out.println("第一大值：" + Max + "第二大值：" + sMax);
 		// 必须有被遍历的目标，集合框架，把一个个元素add成list
-		Set hs = new HashSet();
+		Set<String> hs = new HashSet<String>();
 		String[] str = { "a", "b", "c" };
 		for (String s : str) {
 			System.out.println("str数组的各元素" + s);

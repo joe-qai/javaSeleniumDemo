@@ -38,7 +38,7 @@ public class NavigatingBetweenPages {
 	@Test(enabled = false, description = "测试浏览器窗口页面切换")
 	void test_switch_pages() throws Exception {
 		// 打开雅虎网站
-		driver.get(cont.musicUrl);
+		driver.get(Constants.musicUrl);
 		// gettitle 是一个String的返回类型，可以使用String 类型的变量接收：String
 		// title=driver.getTitle()
 		System.out.println("获取【当前】打开web页面的title：" + driver.getTitle());
@@ -47,7 +47,7 @@ public class NavigatingBetweenPages {
 		Thread.sleep(2000);
 
 		// 当前窗口跳转到其他网址页面；navigate.to和get这里展现是一致的效果
-		driver.navigate().to(cont.baiduUrl);
+		driver.navigate().to(Constants.baiduUrl);
 		System.out.println("获取【跳转】打开web页面的title：" + driver.getTitle());
 		currenturl = driver.getCurrentUrl();
 		System.out.println("获取【跳转】打开web页面的url1：" + currenturl);
@@ -76,6 +76,7 @@ public class NavigatingBetweenPages {
 
 	}
 
+	@SuppressWarnings("static-access")
 	@Test(enabled = true, description = "获取页面源码")
 	public void test_pageSource() {
 		// 打开雅虎网站
@@ -84,6 +85,7 @@ public class NavigatingBetweenPages {
 
 	}
 
+	@SuppressWarnings("static-access")
 	@Test(enabled = false, description = "获取标签属性的值")
 	public void test_getAtrribute() {
 		// 打开雅虎网站

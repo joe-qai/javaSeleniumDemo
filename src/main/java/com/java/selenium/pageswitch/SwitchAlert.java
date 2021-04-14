@@ -23,6 +23,7 @@ import com.java.selenium.constant.Constants;
 public class SwitchAlert {
 
 	private WebDriver driver;
+	@SuppressWarnings("unused")
 	private String baseUrl;
 
 	@BeforeTest

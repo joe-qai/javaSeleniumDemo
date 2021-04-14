@@ -52,6 +52,7 @@ public class LinkedListDemo {
 
 		// list对象储存的数据类型是integer
 		List<Integer> llist = new LinkedList<Integer>();
+		llist.add(1);
 		List<Integer> alist = new ArrayList<Integer>();
 		// 另一个add增加元素的方法，给指定索引位置增加元素
 		alist.add(1, 123);

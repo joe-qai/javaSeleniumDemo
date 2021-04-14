@@ -1,7 +1,5 @@
 package com.java.jmeter.extendsjar;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.util.HashSet;
 import java.util.Set;
@@ -36,9 +34,9 @@ public class MySQLConnOpares {
 		return historyResult;
 	}
 
-	public Set queryMoreResult(ResultSet myrSat) {
+	public Set<String> queryMoreResult(ResultSet myrSat) {
 		String queryResult = null;
-		Set historySet = new HashSet();
+		Set<String> historySet = new HashSet<String>();
 		try {
 			while (myrSat.next()) {
 				queryResult = myrSat.getString(1);
@@ -56,7 +54,7 @@ public class MySQLConnOpares {
 		return historyRusult.equals(responseResult) ? true : false;
 	}
 
-	public boolean contains(Set historyRusult, String responseResult) {
+	public boolean contains(Set<?> historyRusult, String responseResult) {
 		// 字符串不能进行==比较运算
 		return historyRusult.contains(responseResult) ? true : false;
 	}

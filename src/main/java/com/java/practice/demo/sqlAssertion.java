@@ -12,6 +12,7 @@ import java.util.*;
  * @file sqlAssertion.java
  */
 public class sqlAssertion {
+	@SuppressWarnings({ "rawtypes", "unchecked" })
 	public static void main(String[] args) throws Exception {
 		// TODO Auto-generated method stub
 
@@ -21,16 +22,18 @@ public class sqlAssertion {
 
 		// 测试一个字符串
 		String s = "503808";
-
-		String drive = "com.mysql.jdbc.Driver";
-		String url = "jdbc:mysql://10.16.15.147:3306/";
-		String dbName = "message_db";
-		String user = "root";
-		String pass = "root123";
-		String SSL = "?zeroDateTimeBehavior=convertToNull&useSSL=false";
-
-		String query = "SELECT id  from message_db.t_system_message WHERE partner_id=\'QGZ\' AND user_id=\'687e2f3f-1a75-4d65-bcf2-17be0f489a7f\'";
-
+		
+		String driver = "com.mysql.cj.jdbc.Driver";
+		Class.forName(driver);
+		String url = "jdbc:mysql://192.168.2.68:3306/";
+		String dbName = "flaget_user_data";
+		String user = "flaget_user";
+		String pass = "NbQNJwPjpOwQKDppsj5yneWR";
+		String SSL = "?zeroDateTimeBehavior=convertToNull&useSSL=false&allowPublicKeyRetrieval=true";
+		
+		// String query =
+		// "SELECT id  from flaget_user_data.user WHERE partner_id=\'QGZ\' AND user_id=\'687e2f3f-1a75-4d65-bcf2-17be0f489a7f\'";
+		String query = "SELECT id  from flaget_user_data.user WHERE id=2";
 		Mycon = DriverManager.getConnection(url + dbName + SSL, user, pass);
 
 		Mystmt = Mycon.createStatement();

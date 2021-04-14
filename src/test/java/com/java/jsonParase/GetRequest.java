@@ -14,13 +14,13 @@ import com.java.practice.demo.AppendFile;
 
 public class GetRequest {
 
-	RestClient restclient;
-	AppendFile addFile;
+	static RestClient restClient;
+	static AppendFile addFile;
 	final static Logger logger = Logger.getLogger(GetRequest.class);
 
-	public void getApiInfo() {
-
-		String res = restclient
+	@SuppressWarnings("rawtypes")
+	public static void getApiInfo() {
+		String res = RestClient
 				.sendGet3("http://192.168.2.58:9100/v2/api-docs");
 		Map maps = (Map) JSON.parse(res);
 		addFile = new AppendFile();
@@ -64,11 +64,12 @@ public class GetRequest {
 		}
 	}
 
+	@SuppressWarnings("rawtypes")
 	@Test
-	public void getApiParams() {
+	public static void getApiParams() {
 
 		// 请求接口文档地址，获取接口返回报文，详情包括：host+path+uri+method+params
-		String res = restclient
+		String res = RestClient
 				.sendGet3("http://192.168.2.58:9100/v2/api-docs");
 		// Map集合接收并强制转换字符串对象为Map
 		Map maps = (Map) JSON.parse(res);

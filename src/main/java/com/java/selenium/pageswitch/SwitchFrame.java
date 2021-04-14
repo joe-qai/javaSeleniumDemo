@@ -22,6 +22,7 @@ import com.java.selenium.constant.Constants;
  */
 public class SwitchFrame {
 	private WebDriver driver;
+	@SuppressWarnings("unused")
 	private String baseUrl;
 
 	@BeforeClass

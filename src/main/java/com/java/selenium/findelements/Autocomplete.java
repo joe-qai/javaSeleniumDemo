@@ -163,6 +163,7 @@ public class Autocomplete {
 	 * 
 	 * @throws Exception
 	 */
+	@SuppressWarnings("static-access")
 	@Test(enabled = false, description = "联想选择内容输入文本框")
 	public void test1() throws Exception {
 

@@ -21,11 +21,12 @@ import com.java.selenium.encmethod.EncGeneralMethod;
 public class LoginSearchClickScene {
 
 	WebDriver driver;
+	Constants cont;
 	EncGeneralMethod enc;
 
-	
 	@BeforeTest
 	public void setUp() throws Exception {
+
 		System.setProperty("webdriver.chrome.driver",
 				"drivers/chromedriver.exe");
 		driver = new ChromeDriver();
@@ -81,12 +82,12 @@ public class LoginSearchClickScene {
 	// System.out.println("点击百度一下按钮");
 	// }
 
+	@SuppressWarnings("static-access")
 	@Test
 	public void test2() throws Exception {
-		driver.get(Constants.baiduUrl);
+		driver.get(cont.baiduUrl);
 		Thread.sleep(1000);
-		enc.getElement("//div[@id='u1']/a", "xpath")
-				.click();
+		enc.getElement("//div[@id='u1']/a", "xpath").click();
 		System.out.println("点击登录");
 		Thread.sleep(1000);
 		enc.getElement("TANGRAM__PSP_11__footerULoginBtn", "id").click();
@@ -94,12 +95,12 @@ public class LoginSearchClickScene {
 		WebElement element = enc.getElement("TANGRAM__PSP_11__userName", "id");
 		element.clear();
 		Thread.sleep(1000);
-		element.sendKeys(Constants.username);
+		element.sendKeys(cont.username);
 		System.out.println("输入用户名");
 		WebElement el = enc.getElement("TANGRAM__PSP_11__password", "id");
 		el.clear();
 		Thread.sleep(1000);
-		el.sendKeys(Constants.passwd);
+		el.sendKeys(cont.passwd);
 		System.out.println("输入密码");
 		Thread.sleep(1000);
 		enc.getElement("TANGRAM__PSP_11__submit", "id").click();

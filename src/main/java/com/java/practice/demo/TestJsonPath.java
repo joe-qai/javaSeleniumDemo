@@ -5,6 +5,7 @@ import java.io.FileReader;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+
 import com.jayway.jsonpath.Configuration;
 import com.jayway.jsonpath.JsonPath;
 import com.jayway.jsonpath.ReadContext;
@@ -38,6 +39,7 @@ public class TestJsonPath {
 		getJsonValue(sjson);
 	}
 
+	@SuppressWarnings("resource")
 	private static String readtxt() {
 		// TODO Auto-generated method stub
 		StringBuilder sb = new StringBuilder();
@@ -182,6 +184,7 @@ public class TestJsonPath {
 	/**
 	 * 读取json的一种写法
 	 * */
+	@SuppressWarnings("unchecked")
 	private static void getJsonValue2(String json) {
 		ReadContext ctx = JsonPath.parse(json);
 
@@ -214,6 +217,7 @@ public class TestJsonPath {
 	/**
 	 * 读取json的一种写法 支持逻辑表达式，&&和||
 	 * */
+	@SuppressWarnings("unused")
 	private static void getJsonValue4(String json) {
 		List<Map<String, Object>> books1 = JsonPath.parse(json).read(
 				"$.store.book[?(@.price < 10 && @.category == 'fiction')]");
@@ -238,6 +242,7 @@ public class TestJsonPath {
 		}
 	}
 
+	@SuppressWarnings("rawtypes")
 	private static void printListMap(List<Map<String, Object>> list) {
 		for (Iterator<Map<String, Object>> it = list.iterator(); it.hasNext();) {
 			Map<String, Object> map = it.next();

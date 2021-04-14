@@ -20,7 +20,7 @@ public class AppendFile {
 	 *            ：写入文件的内容
 	 * @throws IOException
 	 */
-	public static void appendFile(String filePath, String content)
+	public void appendFile(String filePath, String content)
 			throws IOException {
 		FileWriter writer = null;
 		try {

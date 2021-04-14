@@ -22,7 +22,7 @@ public class AppTest {
 					.queryOneResult(myStat
 							.executeQuery("select *from wg_tongs.tb_user_order limit 1"));
 
-			Set historySet = conn
+			Set<?> historySet = conn
 					.queryMoreResult(myStat
 							.executeQuery("select *from wg_tongs.tb_user_order limit 5"));
 

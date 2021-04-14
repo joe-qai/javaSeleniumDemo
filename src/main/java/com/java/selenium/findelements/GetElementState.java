@@ -23,6 +23,7 @@ public class GetElementState {
 	WebDriver driver;
 	Constants cont;
 
+	@SuppressWarnings("static-access")
 	@BeforeTest
 	public void init() throws Exception {
 		// 设置启动浏览器驱动参数， 没有为什么，设置系统变量在实例初始化之前

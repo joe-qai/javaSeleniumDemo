@@ -67,7 +67,7 @@ public class homework20190321 {
 	// 2.写一个函数，计算一个整数数组的平均值
 	// 考虑平均值小数
 	public static void avg(int[] a) {
-		int avg = 0, sum = 0;
+		int  sum = 0;
 
 		// for (int b : a) {
 		// sum += b;
@@ -108,9 +108,9 @@ public class homework20190321 {
 		System.out.println();
 		hw.nByn(9);
 		System.out.println();
-		hw.avg(new int[] { 2, 5, 5, 4, 5 });
+		homework20190321.avg(new int[] { 2, 5, 5, 4, 5 });
 		System.out.println();
-		hw.Maxnum(new int[] { 0, 7, 3, 4, 5 });
+		homework20190321.Maxnum(new int[] { 0, 7, 3, 4, 5 });
 		scanner.close();
 	}
 }

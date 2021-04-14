@@ -11,6 +11,7 @@ public class homework20190319 {
 
 	public homework20190319() {
 		// 2.编程输出一个四位数各位上的数字之和，然后判断和的结果是否为一个偶数
+		@SuppressWarnings("resource")
 		Scanner scanner = new Scanner(System.in);
 		System.out.println("请输入一个四位数:");
 		int number = scanner.nextInt();

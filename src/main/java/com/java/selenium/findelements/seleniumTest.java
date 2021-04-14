@@ -23,6 +23,7 @@ public class seleniumTest {
 
 	public static final String BASE_URL = "https://www.baidu.com";
 
+	@SuppressWarnings("unused")
 	public static void main(String[] args) throws Exception {
 
 		System.setProperty("webdriver.chrome.driver",

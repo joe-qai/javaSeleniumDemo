@@ -22,6 +22,7 @@ public class EncGeneralMethod {
 	 * @param type
 	 * @return
 	 */
+	@SuppressWarnings("unused")
 	public List<WebElement> getElementsList(String locator, String type) {
 		// 传入查找元素的方法，转为小写，if条件判断通过什么方法查找元素
 		type = type.toLowerCase();

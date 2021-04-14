@@ -28,8 +28,11 @@ import org.apache.commons.codec.binary.Hex;
  */
 public final class Sign_category {
 	private static final Charset CHARSET = Charset.forName("UTF-8");
+	@SuppressWarnings("unused")
 	private static final String HEX_CHARS = "0123456789abcdef";
+	@SuppressWarnings("unused")
 	private static final String MAC_NAME = "HmacSHA1";
+	@SuppressWarnings("unused")
 	private static final String ENCODING = "UTF-8";
 
 	/**
@@ -40,6 +43,7 @@ public final class Sign_category {
 	 * @return
 	 * @throws Exception
 	 */
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static String sign(StringBuilder meta, String merKey)
 			throws Exception {
 		if ((meta == null) || (meta.length() == 0) || (isEmpty(merKey))) {
@@ -234,17 +238,16 @@ public final class Sign_category {
 
 	public static void main(String[] args) {
 
-		Sign_category sign = new Sign_category();
 
 		String str = "creater=system&clientIp=127.0.0.1&appVersion=2.0.0&answer=4&answerType=1&createTime=Sat Mar 31 11:34:17 CST 2018&id=66789&level=4&score=0&source=wap&updateTime=Sat Mar 31 11:34:17 CST 2018&updater=system&userId=23e6f93b-f800-4b62-97e5-0006bae1722d";
 
-		System.out.println(sign.getSignature(str, "str"));
+		System.out.println(Sign_category.getSignature(str, "str"));
 
-		System.out.println(sign.md5(str));
+		System.out.println(Sign_category.md5(str));
 
-		System.out.println(sign.md5(str, "utf-8"));
+		System.out.println(Sign_category.md5(str, "utf-8"));
 
-		System.out.println(sign.SHA1(str));
+		System.out.println(Sign_category.SHA1(str));
 
 	}
 }
