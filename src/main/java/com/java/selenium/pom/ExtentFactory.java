@@ -29,7 +29,7 @@ public class ExtentFactory {
 		}
 		// 声明报告名称
 		Date date = new Date();
-		SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd");
+		SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd-hh-mm");
 		String filename = "report_index_" + df.format(date) + ".html";
 
 		// 创建报告初始化对象
