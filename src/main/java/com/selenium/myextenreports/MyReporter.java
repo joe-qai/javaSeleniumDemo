@@ -3,6 +3,9 @@ package com.selenium.myextenreports;
 import com.aventstack.extentreports.ExtentTest;
 
 /**
+ * 
+ *  TODO:给自定义报告模版获取用例名
+ *  
  * @Auther: Joe-Tester
  * @Date: 2018/6/27 17:18
  * @Description:

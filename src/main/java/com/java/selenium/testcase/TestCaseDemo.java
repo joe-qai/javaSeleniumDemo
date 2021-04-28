@@ -1,5 +1,7 @@
 package com.java.selenium.testcase;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.concurrent.TimeUnit;
 
 import org.openqa.selenium.By;
@@ -11,11 +13,11 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import com.java.selenium.pom.Screenshots;
 import com.relevantcodes.extentreports.ExtentReports;
 import com.relevantcodes.extentreports.ExtentTest;
 import com.relevantcodes.extentreports.LogStatus;
 import com.relevantcodes.extentreports.NetworkMode;
-import com.selenium.myextenreports.Screenshots;
 
 /*
  *
@@ -37,65 +39,52 @@ public class TestCaseDemo {
 		// System.setProperty("webdriver.chrome.driver","drivers/chromedriver.exe");
 		// 创建报告对象，ExtentReports类提供了多种初始化接口，有点像方法重载，同名不同参数。
 		// 第一个参数是报告路径，建议不要生成到指定目录，而是根据工程目录结构创建目录，第二参数是replaceExisting:true?false,true即为覆盖，第三个参数NetworkMode使用css/js样式，offline是离线，online是在线
+
+		// 获取当前执行时间，生成报告文件
+		Date date = new Date();
+		SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd");
 		report = new ExtentReports(System.getProperty("user.dir")
-				+ "\\reports\\logintest.html", false, NetworkMode.OFFLINE);
-		test = report.startTest("Verify if login successfully");
+				+ "\\reports\\logintest_" + df.format(date) + ".html", false,
+				NetworkMode.OFFLINE);
+
+		// 初始化浏览器驱动对象
 		driver = new ChromeDriver();
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
-		// test.log(LogStatus.INFO,"记录操作日志信息");
-		test.log(LogStatus.INFO, "HTML",
-				"Usage:<span style='front-weight:bold;'>BOLD TEXT</span>");
+
 	}
 
 	@Test
 	public void testMethod() {
-		driver.get("http://www.baidu.com");
+		test = report.startTest("百度搜索结果检查");
+		// test.log(LogStatus.INFO,"记录操作日志信息");
+		test.log(LogStatus.INFO, "HTML",
+				"Usage:<span style='front-weight:bold;'>BOLD TEXT</span>");
+
 		test.log(LogStatus.INFO, "Browser started...");
+		driver.get("http://www.baidu.com");
 		// boolean result = enc.verifyElementIsPresent("wd", "name");
-		driver.findElement(By.name("wd")).sendKeys("我找到你了");
 		test.log(LogStatus.INFO, "查找页面元素结果：");
-		driver.findElement(By.id("su")).click();
+		driver.findElement(By.name("wd")).sendKeys("我找到你了");
 		test.log(LogStatus.INFO, "点击搜索");
+		driver.findElement(By.id("su")).click();
 		String text = driver.getTitle();
 		Assert.assertEquals(text, "我找到你了");
-		// try {
-		// enc.getElement("//input[@value='1']", "xpath").click();
-		// } catch (Exception e) {
-		// e.printStackTrace();
-		// }
-		// syn.impWaitTime(3);
-		// enc.getElement("kw", "id").sendKeys("selenium");
-
-		// enc.expWaitForElement(By.id("kw"), 3).sendKeys("webdriver");
-		//
-		// enc.elementClickWhenReady(By.id("su"), 3);
-
-		// List<WebElement> el = enc.getElementList("kw", "id");
-		// try {
-		// List<WebElement> el = enc.getElementList("//input[@value='1']",
-		// "xpath");
-		// System.out.println("到这异常后，就不再执行后面的语句");
-		// for (WebElement e : el) {
-		// if (e.isDisplayed() == true) {
-		// System.out.println("元素可见则点击操作");
-		// e.click();
-		// } else {
-		// System.out.println("元素不可见则不能执行点击操作");
-		// }
-		// }
-		// } catch (Exception e) {
-		// e.printStackTrace();
-		// }
 	}
 
+	/**
+	 * testResult 是testng框架的，监听@Test用例执行断言结果 每次用例执行，刷新报告
+	 * 
+	 * @param testResult
+	 * @throws Exception
+	 */
 	@AfterMethod
 	public void tearDown(ITestResult testResult) throws Exception {
 		if (testResult.getStatus() == ITestResult.FAILURE) {
 			String path = Screenshots.takeScreenshot(driver,
 					testResult.getName());
 			String imagePath = test.addScreenCapture(path);
-			test.log(LogStatus.FAIL, "Verified Login failed", imagePath);
+			test.log(LogStatus.FAIL, "用例失败截图", imagePath);
 		}
 		Thread.sleep(1);
 		driver.quit();

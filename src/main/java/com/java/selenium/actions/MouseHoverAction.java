@@ -26,8 +26,6 @@ public class MouseHoverAction {
 
 	@BeforeClass
 	public void setUp() {
-		System.setProperty("webdriver.chrome.driver",
-				"drivers/chromedriver.exe");
 		driver = new ChromeDriver();
 		js = (JavascriptExecutor) driver;
 		// Maximize the browser's window

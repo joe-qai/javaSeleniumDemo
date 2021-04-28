@@ -1,0 +1,11 @@
+2021-04-28 15:37:42.240 [WARN ] com.java.junit.TestLogger.main - Error Message Logged
+2021-04-28 15:43:22.006 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 16:20:44.882 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 16:34:32.325 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 16:37:18.777 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 17:05:26.373 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 17:08:22.059 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 17:08:56.094 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 17:10:02.484 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 17:11:46.025 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录
+2021-04-28 17:14:38.216 [WARN ] com.java.selenium.testcase.LoginSearchClickScene.test2 - 点击登录

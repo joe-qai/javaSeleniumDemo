@@ -1,4 +1,4 @@
-package com.selenium.myextenreports;
+package com.java.selenium.pom;
 
 import java.io.File;
 import java.io.IOException;
@@ -12,12 +12,16 @@ public class Screenshots {
 	public static String takeScreenshot(WebDriver driver, String fileName)
 			throws IOException {
 		fileName = fileName + ".png";
-		String directory = System.getProperty("user.dir") + "\\images\\";
+		String directory = System.getProperty("user.dir")+"\\images\\";
+		// 如何路径不存在则创建
+		File reportDir = new File(directory);
+		if (!reportDir.exists() && !reportDir.isDirectory()) {
+			reportDir.mkdir();
+		}
 		File sourceFile = ((TakesScreenshot) driver)
 				.getScreenshotAs(OutputType.FILE);
 		FileUtils.copyFile(sourceFile, new File(directory + fileName));
 		String destination = directory + fileName;
 		return destination;
 	}
-
 }

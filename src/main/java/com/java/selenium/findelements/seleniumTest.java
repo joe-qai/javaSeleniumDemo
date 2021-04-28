@@ -1,4 +1,4 @@
-package com.java.selenium.findelements;
+package com.java.selenium.findElements;
 
 import java.util.concurrent.TimeUnit;
 

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<suite name="测试套件">
+	<test name="测试模块">
+		<classes>
+			<!-- 需要运行的测试类 -->
+			<class name="com.java.selenium.testcase.CopyOfTestPageFactory" />
+			<class name="com.java.selenium.testcase.TestPageFactory" />
+		</classes>
+	</test>
+</suite>

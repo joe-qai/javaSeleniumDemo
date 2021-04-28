@@ -1,4 +1,4 @@
-package com.java.selenium.screenshots;
+package com.java.selenium.testcase;
 
 import java.io.File;
 import java.util.List;
