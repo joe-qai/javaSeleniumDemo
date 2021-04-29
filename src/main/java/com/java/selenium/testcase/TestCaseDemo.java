@@ -13,11 +13,12 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
-import com.java.selenium.pom.Screenshots;
+import com.java.selenium.encmethod.HandleEventsAbstract;
 import com.relevantcodes.extentreports.ExtentReports;
 import com.relevantcodes.extentreports.ExtentTest;
 import com.relevantcodes.extentreports.LogStatus;
 import com.relevantcodes.extentreports.NetworkMode;
+import com.selenium.myextenreports.MyExtentTestNgListener;
 
 /*
  *
@@ -29,9 +30,11 @@ import com.relevantcodes.extentreports.NetworkMode;
 //@Listeners(TestNGReporterListener.class)
 public class TestCaseDemo {
 
-	WebDriver driver;
+	WebDriver eDriver;
+	ChromeDriver driver;
 	ExtentReports report;
 	ExtentTest test;
+	HandleEventsAbstract he;
 
 	@BeforeMethod
 	public void init() throws Exception {
@@ -42,13 +45,18 @@ public class TestCaseDemo {
 
 		// 获取当前执行时间，生成报告文件
 		Date date = new Date();
-		SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd");
+		SimpleDateFormat df = new SimpleDateFormat("yyyy-MM-dd-hh-mm");
 		report = new ExtentReports(System.getProperty("user.dir")
 				+ "\\reports\\logintest_" + df.format(date) + ".html", false,
 				NetworkMode.OFFLINE);
 
 		// 初始化浏览器驱动对象
 		driver = new ChromeDriver();
+		MyExtentTestNgListener.driver = driver;
+		// driver = new EventFiringWebDriver(eDriver);
+		// he = new HandleEventsAbstract();
+		//
+		// driver.register(he);
 		driver.manage().window().maximize();
 		driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
 
@@ -56,7 +64,25 @@ public class TestCaseDemo {
 
 	@Test
 	public void testMethod() {
-		test = report.startTest("百度搜索结果检查");
+		test = report.startTest("百度搜索结果检查1");
+		// test.log(LogStatus.INFO,"记录操作日志信息");
+		test.log(LogStatus.INFO, "HTML",
+				"Usage:<span style='front-weight:bold;'>BOLD TEXT</span>");
+
+		test.log(LogStatus.INFO, "Browser started...");
+		driver.get("http://www.baidu.com");
+		// boolean result = enc.verifyElementIsPresent("wd", "name");
+		test.log(LogStatus.INFO, "查找页面元素结果：");
+		driver.findElement(By.name("wd")).sendKeys("我找到你了");
+		test.log(LogStatus.INFO, "点击搜索");
+		driver.findElement(By.id("su")).click();
+		String text = driver.getTitle();
+		Assert.assertEquals(text, "我找到你了");
+	}
+
+	@Test(enabled = false)
+	public void testMethod2() {
+		test = report.startTest("百度搜索结果检查2");
 		// test.log(LogStatus.INFO,"记录操作日志信息");
 		test.log(LogStatus.INFO, "HTML",
 				"Usage:<span style='front-weight:bold;'>BOLD TEXT</span>");
@@ -80,15 +106,16 @@ public class TestCaseDemo {
 	 */
 	@AfterMethod
 	public void tearDown(ITestResult testResult) throws Exception {
-		if (testResult.getStatus() == ITestResult.FAILURE) {
-			String path = Screenshots.takeScreenshot(driver,
-					testResult.getName());
-			String imagePath = test.addScreenCapture(path);
-			test.log(LogStatus.FAIL, "用例失败截图", imagePath);
-		}
+		// driver.unregister(he);
+		// if (testResult.getStatus() == ITestResult.FAILURE) {
+		// String path = Screenshots.takeScreenshot(driver,
+		// testResult.getName());
+		// String imagePath = test.addScreenCapture(path);
+		// test.log(LogStatus.FAIL, "用例失败截图", imagePath);
+		// }
 		Thread.sleep(1);
 		driver.quit();
-		report.endTest(test);
-		report.flush();
+		// report.endTest(test);
+		// report.flush();
 	}
 }

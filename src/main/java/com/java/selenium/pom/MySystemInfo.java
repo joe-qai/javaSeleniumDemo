@@ -27,7 +27,7 @@ public class MySystemInfo implements SystemInfo {
 		InputStream inputStream = null;
 		try {
 			inputStream = new FileInputStream(System.getProperty("user.dir")
-					+ "/src/test/resources/env.properties");
+					+ "/src/main/conf/test/test.properties");
 		} catch (FileNotFoundException e1) {
 			// TODO Auto-generated catch block
 			e1.printStackTrace();
@@ -37,10 +37,11 @@ public class MySystemInfo implements SystemInfo {
 		// 设置系统的变量信息
 		try {
 			properties.load(inputStream);
-			systemInfo.put("Host:", properties.getProperty("Host"));
-			systemInfo.put("责任人:", properties.getProperty("Tester"));
-			systemInfo.put("浏览器:", properties.getProperty("Driver"));
-			systemInfo.put("Selenium版本:", properties.getProperty("Driver"));
+			systemInfo.put("Host:", properties.getProperty("host"));
+			systemInfo.put("责任人:", properties.getProperty("tester"));
+			systemInfo.put("浏览器:", properties.getProperty("dirver"));
+			systemInfo.put("Selenium版本:",
+					properties.getProperty("selenium.version"));
 		} catch (IOException e) {
 			e.printStackTrace();
 		}

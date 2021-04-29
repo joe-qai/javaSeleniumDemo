@@ -29,7 +29,7 @@
 		<dependency>
 			<groupId>org.seleniumhq.selenium</groupId>
 			<artifactId>selenium-java</artifactId>
-			<version>2.53.0</version>
+			<version>2.53.1</version>
 		</dependency>
 
 		<!-- java.lang.NoClassDefFoundError: com/google/inject/Injector -->
@@ -102,7 +102,7 @@
 			<groupId>org.testng</groupId>
 			<artifactId>testng</artifactId>
 			<version>6.10</version>
-			<scope>test</scope>
+			<scope>compile</scope>
 		</dependency>
 
 		<!-- 报告扩展文件 -->
@@ -145,6 +145,52 @@
 
 
 	</dependencies>
+
+	<profiles>
+		<profile>
+			<id>SmokeTest</id>
+			<properties>
+				<profile.env>test</profile.env>
+			</properties>
+			<activation>
+				<activeByDefault>test</activeByDefault>
+			</activation>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>2.22.0</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>testng_t.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+		<profile>
+			<id>Regression</id>
+			<properties>
+				<profile.env>test</profile.env>
+			</properties>
+			<build>
+				<plugins>
+					<plugin>
+						<groupId>org.apache.maven.plugins</groupId>
+						<artifactId>maven-surefire-plugin</artifactId>
+						<version>2.22.0</version>
+						<configuration>
+							<suiteXmlFiles>
+								<suiteXmlFile>regression.xml</suiteXmlFile>
+							</suiteXmlFiles>
+						</configuration>
+					</plugin>
+				</plugins>
+			</build>
+		</profile>
+	</profiles>
 
 	<build>
 		<pluginManagement><!-- lock down plugins versions to avoid using Maven 
@@ -189,6 +235,10 @@
 					<artifactId>maven-project-info-reports-plugin</artifactId>
 					<version>3.0.0</version>
 				</plugin>
+
+				<!-- <plugin> <groupId>org.apache.maven.plugins</groupId> <artifactId>maven-surefire-plugin</artifactId> 
+					<version>2.22.0</version> <configuration> <suiteXmlFiles> <suiteXmlFile>testng_t.xml</suiteXmlFile> 
+					</suiteXmlFiles> </configuration> </plugin> -->
 			</plugins>
 		</pluginManagement>
 	</build>

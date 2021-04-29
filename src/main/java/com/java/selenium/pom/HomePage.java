@@ -40,13 +40,16 @@ public class HomePage {
 	public boolean isSearchTxtPresent(String searchTxt) {
 		String title = driver.getTitle();
 		if (title.contains(searchTxt)) {
+			test.log(LogStatus.INFO, "Assert Success!!!");
 			return true;
 		}
+		test.log(LogStatus.INFO, "Assert Failture!!!");
 		return false;
 	}
 
 	public void searchTxt(String searchTxt) {
 		enterSearchTextBox(searchTxt);
 		clickSearchBtn();
+		test.log(LogStatus.INFO, "Complate Search...");
 	}
 }

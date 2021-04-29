@@ -80,6 +80,7 @@ public class LoginSearchClickScene {
 	public void test2() throws Exception {
 
 		test = report.startTest("用例名称");
+		
 		driver.get(cont.baiduUrl);
 		Thread.sleep(1000);
 		enc.getElement("//div[@id='u1']/a", "xpath").click();

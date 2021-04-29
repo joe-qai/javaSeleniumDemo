@@ -1,0 +1,12 @@
+2021-04-29 10:17:01.511 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy - 查找元素的方法和元素:By.name: wd
+2021-04-29 10:17:01.639 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy - 查找元素的方法和元素:By.id: su
+2021-04-29 10:17:01.706 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterClickOn - 之后点击的元素是：[[ChromeDriver: chrome on XP (5ef1658ef903d119e188321e0869fbd5)] -> id: su]
+2021-04-29 10:28:31.159 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy(HandleEventsAbstract.java:39) - 查找元素的方法和元素:By.name: wd
+2021-04-29 10:28:31.281 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy(HandleEventsAbstract.java:39) - 查找元素的方法和元素:By.id: su
+2021-04-29 10:28:31.350 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterClickOn com.java.selenium.encmethod.HandleEventsAbstract.afterClickOn(HandleEventsAbstract.java:44) - 之后点击的元素是：[[ChromeDriver: chrome on XP (8ff786f9239ddab61c61143e5f455718)] -> id: su]
+2021-04-29 10:34:14.093 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy  - 查找元素的方法和元素:By.name: wd
+2021-04-29 10:34:14.222 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy  - 查找元素的方法和元素:By.id: su
+2021-04-29 10:34:14.268 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterClickOn  - 之后点击的元素是：[[ChromeDriver: chrome on XP (62a903a9a11e07c9a7d728f369e37b06)] -> id: su]
+2021-04-29 10:56:05.685 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy  - 查找元素的方法和元素:By.name: wd
+2021-04-29 10:56:05.806 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterFindBy  - 查找元素的方法和元素:By.id: su
+2021-04-29 10:56:05.870 [INFO ] com.java.selenium.encmethod.HandleEventsAbstract.afterClickOn  - 之后点击的元素是：[[ChromeDriver: chrome on XP (6a340862ed044dcfb197fd6dcdf6f351)] -> id: su]

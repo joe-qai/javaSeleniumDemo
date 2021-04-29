@@ -8,6 +8,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import org.openqa.selenium.WebDriver;
 import org.testng.IInvokedMethod;
 import org.testng.ISuite;
 import org.testng.ITestContext;
@@ -22,6 +23,7 @@ import com.aventstack.extentreports.ResourceCDN;
 import com.aventstack.extentreports.reporter.ExtentHtmlReporter;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
+import com.java.selenium.pom.Screenshots;
 import com.vimalselvam.testng.EmailReporter;
 import com.vimalselvam.testng.NodeName;
 import com.vimalselvam.testng.SystemInfo;
@@ -51,6 +53,8 @@ public class MyExtentTestNgListener extends ExtentTestNgFormatter {
 	private String MyReportPrefix = "TestNGExtentReport_";
 	private String MyEmailReportPrefix = "EmailTestNGReport_";
 	private static ExtentTestNgFormatter instance;
+	// 截图使用的driver，需要在用例中，赋给监听器
+	public static WebDriver driver;
 
 	/**
 	 * 构造方法
@@ -148,17 +152,14 @@ public class MyExtentTestNgListener extends ExtentTestNgFormatter {
 		if (iSuite.getXmlSuite().getTests().size() > 0) {
 			ExtentTest suite = reporter.createTest(iSuite.getName());
 			String configFile = iSuite.getParameter("report.config");
-
 			if (!Strings.isNullOrEmpty(configFile)) {
 				htmlReporter.loadXMLConfig(configFile);
 			}
-
 			String systemInfoCustomImplName = iSuite
 					.getParameter("system.info");
 			if (!Strings.isNullOrEmpty(systemInfoCustomImplName)) {
 				generateSystemInfo(systemInfoCustomImplName);
 			}
-
 			iSuite.setAttribute(REPORTER_ATTR, reporter);
 			iSuite.setAttribute(SUITE_ATTR, suite);
 		}
@@ -213,10 +214,22 @@ public class MyExtentTestNgListener extends ExtentTestNgFormatter {
 	}
 
 	/**
-	 * 测试失败
+	 * 重写用例执行失败，加入截图
 	 */
 	public void onTestFailure(ITestResult iTestResult) {
-
+		if (ITestResult.FAILURE == iTestResult.getStatus()) {
+			ExtentTest test = (ExtentTest) iTestResult.getAttribute("test");
+			// 测试用例错误的时候，截图，把截图放进报告里面。
+			try {
+				// 这是封装的截图方法
+				String imgPath = Screenshots.takeScreenshot(driver,
+						iTestResult.getName());
+				// testngListener.onTestFailure(tr);
+				test.addScreenCaptureFromPath(imgPath);
+			} catch (IOException e) {
+				e.printStackTrace();
+			}
+		}
 	}
 
 	/**
@@ -276,7 +289,7 @@ public class MyExtentTestNgListener extends ExtentTestNgFormatter {
 	}
 
 	/*
-	 * (non-Javadoc)
+	 * (non-Javadoc) 调用方法，即在测试用例中失败了调用了testcase的方法名
 	 * 
 	 * @see
 	 * com.vimalselvam.testng.listener.ExtentTestNgFormatter#afterInvocation
@@ -284,18 +297,33 @@ public class MyExtentTestNgListener extends ExtentTestNgFormatter {
 	 */
 	public void afterInvocation(IInvokedMethod iInvokedMethod,
 			ITestResult iTestResult) {
+		// 判断是否在test方法中，即非环境处理器
 		if (iInvokedMethod.isTestMethod()) {
 			ExtentTest test = (ExtentTest) iTestResult.getAttribute("test");
 			List<String> logs = Reporter.getOutput(iTestResult);
 			for (String log : logs) {
 				test.info(log);
 			}
-
+			
 			int status = iTestResult.getStatus();
+			
 			if (ITestResult.SUCCESS == status) {
 				test.pass("Passed");
+				
 			} else if (ITestResult.FAILURE == status) {
+
 				test.fail(iTestResult.getThrowable());
+
+				try {
+					// 测试用例错误的时候，截图，把截图放进报告里面。 try { String imgPath =
+					String imgPath = Screenshots.takeScreenshot(driver,
+							iTestResult.getName());
+					// testngListener.onTestFailure(tr);
+					test.addScreenCaptureFromPath(imgPath);
+				} catch (IOException e) {
+					e.printStackTrace();
+				}
+
 			} else {
 				test.skip("Skipped");
 			}
