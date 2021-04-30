@@ -16,7 +16,7 @@
 	</test>
 	<listeners>
 		<!-- 添加ExtentRport监听 -->
-		<listener class-name="com.selenium.myextenreports.MyExtentTestNgListener" />
+		<listener class-name="com.java.selenium.extenreports.MyExtentTestNgListener" />
 		<!-- <listener class-name="com.selenium.myextenreports.TestNGReporterListener" 
 			/> -->
 	</listeners>

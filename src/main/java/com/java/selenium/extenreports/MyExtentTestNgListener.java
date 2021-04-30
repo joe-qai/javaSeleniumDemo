@@ -1,4 +1,4 @@
-package com.selenium.myextenreports;
+package com.java.selenium.extenreports;
 
 import java.io.File;
 import java.io.IOException;
