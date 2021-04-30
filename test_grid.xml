@@ -1,11 +1,11 @@
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
 <suite name="TestSuite" parallel="tests">
 
-	<test name="FireFox Test">
-		<parameter name="platform" value="Windows" />
-		<parameter name="browser" value="chrome" />
-		<parameter name="version" value="90.0.4430.93" />
-		<parameter name="url" value="https://www.expedia-cn.com" />
+	<test name="Firefox Test">
+		<parameter name="platform" value="Linux" />
+		<parameter name="browser" value="firefox" />
+		<parameter name="version" value="78.10.0esr" />
+		<parameter name="url" value="https://www.baidu.com" />
 		<classes>
 			<class
 				name="com.java.selenium.testcase.SeleniumGrid_ParallelTestFramework">
@@ -14,14 +14,16 @@
 	</test>
 
 	<test name="Chrome Test">
-		<parameter name="platform" value="Linux" />
+		<parameter name="platform" value="Windows" />
 		<parameter name="browser" value="chrome" />
 		<parameter name="version" value="90.0.4430.93" />
-		<parameter name="url" value="https://www.expedia-cn.com" />
+		<parameter name="url" value="https://www.baidu.com" />
 		<classes>
 			<class
 				name="com.java.selenium.testcase.SeleniumGrid_ParallelTestFramework">
 			</class>
 		</classes>
 	</test>
+
+
 </suite>

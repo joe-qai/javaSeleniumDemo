@@ -17,4 +17,7 @@ public class Constants {
 	public static String jqueryuibaseurl="https://jqueryui.com/";
 	public static String username="22";
 	public static String passwd="21";
+	
+	
+	
 }
