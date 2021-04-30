@@ -7,7 +7,6 @@ import java.util.concurrent.TimeUnit;
 import org.openqa.selenium.Platform;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
-import org.openqa.selenium.firefox.FirefoxBinary;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.DesiredCapabilities;
 import org.openqa.selenium.remote.RemoteWebDriver;
@@ -71,14 +70,12 @@ public class TestRemoteServer {
 
 			System.setProperty("webdriver.firefox.bin",
 					"D:\\Program Files\\Mozilla Firefox\\firefox.exe");
-			FirefoxBinary firefoxBinary = new FirefoxBinary();
-			firefoxBinary.addCommandLineOptions("--headless");
-			firefoxBinary.addCommandLineOptions("/usr/bin/firefox");
-			// FirefoxOptions ffOption = new FirefoxOptions();
-			// ffOption.setBinary("/usr/bin/firefox");
-			// ffOption.addArguments("--headless");
-			// ffOption.addArguments("--no-sandbox");
-			// caps.setCapability(FirefoxBi, firefoxBinary);
+
+			FirefoxOptions ffOption = new FirefoxOptions();
+			ffOption.setBinary("/usr/bin/firefox");
+			ffOption.addArguments("--headless");
+			ffOption.addArguments("--no-sandbox");
+			caps.setCapability(FirefoxOptions.FIREFOX_OPTIONS, ffOption);
 		}
 
 		// Version

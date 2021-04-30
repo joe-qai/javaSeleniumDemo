@@ -4,7 +4,6 @@ import java.io.File;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 
-import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.OutputType;
@@ -17,6 +16,7 @@ import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
 
+import com.google.common.io.Files;
 import com.relevantcodes.extentreports.ExtentReports;
 import com.relevantcodes.extentreports.ExtentTest;
 import com.relevantcodes.extentreports.LogStatus;
@@ -104,9 +104,12 @@ public class Screenshots {
 			System.out.println("执行失败才截图");
 			String fileName = getRandomString(10) + ".png";
 			String directory = System.getProperty("user.dir") + "/images/";
+			
 			File sourcefile = ((TakesScreenshot) driver)
 					.getScreenshotAs(OutputType.FILE);
-			FileUtils.copyFile(sourcefile, new File(directory + fileName));
+			
+			Files.copy(sourcefile, new File(directory + fileName));
+			
 			test.log(LogStatus.FAIL, "Verified Login failed", directory
 					+ fileName);
 		}

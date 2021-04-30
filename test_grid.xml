@@ -12,7 +12,7 @@
 			</class>
 		</classes>
 	</test>
-
+<!-- 
 	<test name="Chrome Test">
 		<parameter name="platform" value="Windows" />
 		<parameter name="browser" value="chrome" />
@@ -25,5 +25,5 @@
 		</classes>
 	</test>
 
-
+ -->
 </suite>

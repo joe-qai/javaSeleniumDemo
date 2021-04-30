@@ -5,11 +5,12 @@ import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 
-import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.testng.ITestResult;
+
+import com.google.common.io.Files;
 
 public class NoDriverScreenshots {
 
@@ -30,7 +31,10 @@ public class NoDriverScreenshots {
 
 		File sourceFile = ((TakesScreenshot) driver)
 				.getScreenshotAs(OutputType.FILE);
-		FileUtils.copyFile(sourceFile, new File(directory + fileName));
+		
+		// FileUtils.copyFile(sourceFile, new File(directory + fileName));
+		// selenium3 如下，2如上
+		Files.copy(sourceFile, new File(directory + fileName));
 		String destination = directory + fileName;
 		return destination;
 	}

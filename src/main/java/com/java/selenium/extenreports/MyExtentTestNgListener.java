@@ -314,15 +314,15 @@ public class MyExtentTestNgListener extends ExtentTestNgFormatter {
 
 				test.fail(iTestResult.getThrowable());
 
-				try {
-					// 测试用例错误的时候，截图，把截图放进报告里面。 try { String imgPath =
-					String imgPath = Screenshots.takeScreenshot(driver,
-							iTestResult.getName());
-					// testngListener.onTestFailure(tr);
-					test.addScreenCaptureFromPath(imgPath);
-				} catch (IOException e) {
-					e.printStackTrace();
-				}
+//				try {
+//					// 测试用例错误的时候，截图，把截图放进报告里面。 try { String imgPath =
+//					String imgPath = Screenshots.takeScreenshot(driver,
+//							iTestResult.getName());
+//					// testngListener.onTestFailure(tr);
+//					test.addScreenCaptureFromPath(imgPath);
+//				} catch (IOException e) {
+//					e.printStackTrace();
+//				}
 
 			} else {
 				test.skip("Skipped");
